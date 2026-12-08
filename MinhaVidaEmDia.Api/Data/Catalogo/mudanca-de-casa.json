@@ -1,0 +1,279 @@
+{
+  "categoria": { "nome": "Casa", "icone": "house", "ordem": 1 },
+  "situacao": {
+    "slug": "mudanca-de-casa",
+    "nome": "Mudança de casa",
+    "descricao": "Organize cada etapa da sua mudança, da busca do imóvel até a chegada, com prazos calculados a partir da data escolhida.",
+    "icone": "package",
+    "tempoEstimadoDias": 45,
+    "recorrente": false,
+    "versao": 1
+  },
+  "perguntas": [
+    {
+      "chave": "data_mudanca",
+      "texto": "Quando será sua mudança?",
+      "explicacao": "Usamos essa data para calcular o prazo de cada tarefa.",
+      "tipo": "Data",
+      "obrigatoria": true,
+      "opcoes": []
+    },
+    {
+      "chave": "novo_imovel_encontrado",
+      "texto": "Você já encontrou o novo imóvel?",
+      "explicacao": "Se ainda não, incluímos a busca e a leitura do contrato no seu plano.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim, já encontrei" },
+        { "valor": "nao", "rotulo": "Ainda não" }
+      ]
+    },
+    {
+      "chave": "imovel_atual_alugado",
+      "texto": "Seu imóvel atual é alugado?",
+      "explicacao": "Se for, incluímos o aviso ao proprietário e a entrega das chaves.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim, é alugado" },
+        { "valor": "nao", "rotulo": "Não, é meu ou da família" }
+      ]
+    },
+    {
+      "chave": "contratar_transportadora",
+      "texto": "Vai contratar uma transportadora?",
+      "explicacao": "Isso muda as tarefas de frete e de organização do dia.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim" },
+        { "valor": "nao", "rotulo": "Não, vou fazer por conta própria" }
+      ]
+    },
+    {
+      "chave": "volume_mudanca",
+      "texto": "Quanto você tem para levar?",
+      "explicacao": "Quem tem muita coisa precisa começar a embalar mais cedo.",
+      "tipo": "EscolhaUnica",
+      "obrigatoria": true,
+      "opcoes": [
+        { "valor": "pouco", "rotulo": "Pouco (kitnet ou mudança leve)" },
+        { "valor": "medio", "rotulo": "Médio (apartamento comum)" },
+        { "valor": "muito", "rotulo": "Muito (casa cheia)" }
+      ]
+    },
+    {
+      "chave": "filhos_escola",
+      "texto": "Tem filhos em idade escolar?",
+      "explicacao": "Se tiver, incluímos a transferência e a vaga na nova escola.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim" },
+        { "valor": "nao", "rotulo": "Não" }
+      ]
+    },
+    {
+      "chave": "possui_pets",
+      "texto": "Tem animais de estimação?",
+      "explicacao": "Se tiver, planejamos onde o pet fica no dia da mudança.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        { "valor": "sim", "rotulo": "Sim" },
+        { "valor": "nao", "rotulo": "Não" }
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Decidir e se organizar",
+      "tarefas": [
+        {
+          "titulo": "Definir o orçamento da mudança",
+          "descricao": "Some frete, caixas, taxas, depósito do novo imóvel e uma reserva para imprevistos.",
+          "prioridade": "Alta",
+          "offsetDias": -45
+        },
+        {
+          "titulo": "Buscar e visitar imóveis",
+          "prioridade": "Alta",
+          "offsetDias": -45,
+          "condicao": { "pergunta": "novo_imovel_encontrado", "valor": "nao" }
+        },
+        {
+          "titulo": "Ler o contrato do novo imóvel antes de assinar",
+          "descricao": "Confira valor, reajuste, prazo, garantia e responsabilidades. Em caso de dúvida, peça ajuda a um profissional.",
+          "prioridade": "Alta",
+          "offsetDias": -35,
+          "condicao": { "pergunta": "novo_imovel_encontrado", "valor": "nao" }
+        },
+        {
+          "titulo": "Conferir o aviso prévio e avisar o proprietário por escrito",
+          "descricao": "Veja no contrato o prazo e a forma do aviso, e guarde o comprovante.",
+          "prioridade": "Alta",
+          "offsetDias": -35,
+          "condicao": { "pergunta": "imovel_atual_alugado", "valor": "sim" }
+        }
+      ]
+    },
+    {
+      "titulo": "Um mês antes",
+      "tarefas": [
+        {
+          "titulo": "Cotar pelo menos 3 transportadoras e contratar",
+          "descricao": "Peça orçamento por escrito e confira o que está incluso, inclusive o seguro.",
+          "prioridade": "Alta",
+          "offsetDias": -30,
+          "condicao": { "pergunta": "contratar_transportadora", "valor": "sim" }
+        },
+        {
+          "titulo": "Combinar veículo e ajudantes para o dia",
+          "prioridade": "Alta",
+          "offsetDias": -21,
+          "condicao": { "pergunta": "contratar_transportadora", "valor": "nao" }
+        },
+        {
+          "titulo": "Pedir a transferência e a vaga na nova escola",
+          "descricao": "Peça a documentação de transferência na escola atual.",
+          "prioridade": "Alta",
+          "offsetDias": -30,
+          "condicao": { "pergunta": "filhos_escola", "valor": "sim" }
+        },
+        {
+          "titulo": "Separar o que será doado, vendido ou descartado",
+          "prioridade": "Baixa",
+          "offsetDias": -28
+        },
+        {
+          "titulo": "Reservar um tempo por dia para embalar",
+          "descricao": "Com muita coisa para levar, embalar aos poucos evita a correria no fim.",
+          "prioridade": "Media",
+          "offsetDias": -28,
+          "condicao": { "pergunta": "volume_mudanca", "valor": "muito" }
+        },
+        {
+          "titulo": "Conseguir caixas e materiais de embalagem",
+          "prioridade": "Media",
+          "offsetDias": -21
+        },
+        {
+          "titulo": "Conferir as medidas de portas, corredores e elevador do novo imóvel",
+          "descricao": "Garanta que os móveis grandes passam.",
+          "prioridade": "Media",
+          "offsetDias": -21
+        },
+        {
+          "titulo": "Verificar as regras de mudança do condomínio",
+          "descricao": "Pergunte sobre horários permitidos, uso do elevador e necessidade de reserva.",
+          "prioridade": "Media",
+          "offsetDias": -21
+        }
+      ]
+    },
+    {
+      "titulo": "Duas semanas antes",
+      "tarefas": [
+        {
+          "titulo": "Agendar a ligação ou a transferência de energia, água, gás e internet no novo endereço",
+          "prioridade": "Alta",
+          "offsetDias": -14
+        },
+        {
+          "titulo": "Embalar o que você não usa no dia a dia",
+          "prioridade": "Media",
+          "offsetDias": -14
+        },
+        {
+          "titulo": "Planejar onde o pet ficará no dia da mudança",
+          "descricao": "Um lugar tranquilo, com água e alguém de confiança, evita fugas e estresse.",
+          "prioridade": "Media",
+          "offsetDias": -14,
+          "condicao": { "pergunta": "possui_pets", "valor": "sim" }
+        },
+        {
+          "titulo": "Programar o encerramento ou a transferência das contas do endereço atual",
+          "prioridade": "Alta",
+          "offsetDias": -10
+        },
+        {
+          "titulo": "Avisar bancos, operadoras, plano de saúde e trabalho sobre o novo endereço",
+          "prioridade": "Media",
+          "offsetDias": -10
+        }
+      ]
+    },
+    {
+      "titulo": "Semana da mudança",
+      "tarefas": [
+        {
+          "titulo": "Embalar o restante e identificar as caixas por cômodo",
+          "prioridade": "Media",
+          "offsetDias": -5
+        },
+        {
+          "titulo": "Confirmar data, horário e valor com a transportadora",
+          "prioridade": "Alta",
+          "offsetDias": -3,
+          "condicao": { "pergunta": "contratar_transportadora", "valor": "sim" }
+        },
+        {
+          "titulo": "Separar a mala essencial",
+          "descricao": "Documentos, remédios, carregadores, itens de higiene e roupas para os primeiros dias.",
+          "prioridade": "Alta",
+          "offsetDias": -2
+        },
+        {
+          "titulo": "Esvaziar e descongelar a geladeira",
+          "prioridade": "Media",
+          "offsetDias": -1
+        },
+        {
+          "titulo": "Fotografar o imóvel atual para registrar o estado em que está",
+          "prioridade": "Media",
+          "offsetDias": -1,
+          "condicao": { "pergunta": "imovel_atual_alugado", "valor": "sim" }
+        }
+      ]
+    },
+    {
+      "titulo": "Dia da mudança e depois",
+      "tarefas": [
+        {
+          "titulo": "Acompanhar o carregamento e conferir o que foi levado",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "condicao": { "pergunta": "contratar_transportadora", "valor": "sim" }
+        },
+        {
+          "titulo": "Registrar o estado do novo imóvel com fotos",
+          "descricao": "Faça isso ao receber as chaves, antes de levar as coisas para dentro.",
+          "prioridade": "Alta",
+          "offsetDias": 0
+        },
+        {
+          "titulo": "Entregar as chaves do imóvel antigo e guardar o comprovante",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "condicao": { "pergunta": "imovel_atual_alugado", "valor": "sim" }
+        },
+        {
+          "titulo": "Conferir se energia, água e internet estão funcionando",
+          "prioridade": "Alta",
+          "offsetDias": 1
+        },
+        {
+          "titulo": "Conferir se algo foi danificado e avisar logo",
+          "prioridade": "Media",
+          "offsetDias": 2
+        },
+        {
+          "titulo": "Atualizar o endereço nos documentos e cadastros que exigem",
+          "prioridade": "Media",
+          "offsetDias": 15
+        }
+      ]
+    }
+  ]
+}
