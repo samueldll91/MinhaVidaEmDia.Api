@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+	  <UseAppHost>false</UseAppHost>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>33533e18-b50a-49b3-a10e-3d5b8583cf91</UserSecretsId>
   </PropertyGroup>

@@ -72,6 +72,10 @@ builder.Services.AddScoped<ICatalogoRepository, CatalogoRepository>();
 builder.Services.AddScoped<ICatalogoService, CatalogoService>();
 builder.Services.AddScoped<CatalogoSeeder>();
 
+//NOVO: planejamento
+builder.Services.AddScoped<IPlanejamentoRepository, PlanejamentoRepository>();
+builder.Services.AddScoped<IPlanejamentoService, PlanejamentoService>();
+
 // ---------- Controllers e Swagger ----------
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -91,7 +95,32 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var app = builder.Build();
+
+
+
+
+
+
+
+
+
 
 // NOVO: carrega o conteúdo dos arquivos JSON no banco ao iniciar
 using (var scope = app.Services.CreateScope())
