@@ -1,0 +1,208 @@
+{
+  "categoria": {
+    "nome": "Finanças pessoais",
+    "icone": "wallet",
+    "ordem": 3
+  },
+  "situacao": {
+    "slug": "contas-do-mes",
+    "nome": "Contas do mês",
+    "descricao": "Organize o que vence no mês, conta por conta, e comece o mês seguinte com um clique.",
+    "icone": "receipt",
+    "tempoEstimadoDias": 30,
+    "recorrente": true,
+    "versao": 1
+  },
+  "perguntas": [
+    {
+      "chave": "mes_referencia",
+      "texto": "Para qual mês é o seu plano?",
+      "explicacao": "Escolha o mês que você quer organizar. Depois, é só começar o mês seguinte com um clique.",
+      "tipo": "Mes",
+      "obrigatoria": true,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_recebimento",
+      "texto": "Em que dia do mês você recebe?",
+      "explicacao": "Assim lembramos você de separar o dinheiro das contas. Deixe em branco se preferir pular.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_aluguel",
+      "texto": "Qual o dia de vencimento do aluguel ou do financiamento?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_condominio",
+      "texto": "Qual o dia de vencimento do condomínio?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_energia",
+      "texto": "Qual o dia de vencimento da conta de energia?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_agua",
+      "texto": "Qual o dia de vencimento da conta de água?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_internet",
+      "texto": "Qual o dia de vencimento da internet e da TV?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_celular",
+      "texto": "Qual o dia de vencimento do celular?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    },
+    {
+      "chave": "dia_cartao",
+      "texto": "Qual o dia de vencimento da fatura do cartão de crédito?",
+      "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
+      "tipo": "Numero",
+      "obrigatoria": false,
+      "minimo": 1,
+      "maximo": 31,
+      "opcoes": []
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Início do mês",
+      "tarefas": [
+        {
+          "titulo": "Listar tudo o que vence neste mês",
+          "descricao": "Anote cada conta e a data. O plano já tem as que você informou; some as que faltarem.",
+          "prioridade": "Alta",
+          "offsetDias": 0
+        },
+        {
+          "titulo": "Separar o dinheiro das contas assim que receber",
+          "prioridade": "Media",
+          "offsetDias": 0,
+          "diaDoMes": "dia_recebimento"
+        }
+      ]
+    },
+    {
+      "titulo": "Conferir antes de pagar",
+      "tarefas": [
+        {
+          "titulo": "Conferir a conta de energia",
+          "descricao": "Veja se o valor e o consumo estão como esperado antes de pagar.",
+          "prioridade": "Media",
+          "offsetDias": -3,
+          "diaDoMes": "dia_energia"
+        },
+        {
+          "titulo": "Conferir a conta de água",
+          "prioridade": "Media",
+          "offsetDias": -3,
+          "diaDoMes": "dia_agua"
+        },
+        {
+          "titulo": "Conferir a fatura do cartão e os gastos do mês",
+          "descricao": "Procure compras que você não reconhece e parcelas que terminam.",
+          "prioridade": "Media",
+          "offsetDias": -5,
+          "diaDoMes": "dia_cartao"
+        }
+      ]
+    },
+    {
+      "titulo": "Pagar as contas",
+      "tarefas": [
+        {
+          "titulo": "Pagar o aluguel ou a parcela do financiamento",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_aluguel"
+        },
+        {
+          "titulo": "Pagar o condomínio",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_condominio"
+        },
+        {
+          "titulo": "Pagar a conta de energia",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_energia"
+        },
+        {
+          "titulo": "Pagar a conta de água",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_agua"
+        },
+        {
+          "titulo": "Pagar a internet e a TV",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_internet"
+        },
+        {
+          "titulo": "Pagar o celular",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_celular"
+        },
+        {
+          "titulo": "Pagar a fatura do cartão de crédito",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "diaDoMes": "dia_cartao"
+        }
+      ]
+    },
+    {
+      "titulo": "Fechamento do mês",
+      "tarefas": [
+        {
+          "titulo": "Fechar o mês: conferir se tudo foi pago",
+          "descricao": "Confirme que não ficou nada em aberto e anote o que mudou para o mês seguinte.",
+          "prioridade": "Media",
+          "offsetDias": 27
+        }
+      ]
+    }
+  ]
+}

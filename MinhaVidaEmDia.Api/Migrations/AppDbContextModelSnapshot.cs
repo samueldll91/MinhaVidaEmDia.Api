@@ -116,6 +116,9 @@ namespace MinhaVidaEmDia.Api.Migrations
                     b.Property<int?>("PerguntaCondicaoId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("PerguntaDiaId")
+                        .HasColumnType("int");
+
                     b.Property<int>("Prioridade")
                         .HasColumnType("int");
 
@@ -131,6 +134,8 @@ namespace MinhaVidaEmDia.Api.Migrations
                     b.HasIndex("ModeloEtapaId");
 
                     b.HasIndex("PerguntaCondicaoId");
+
+                    b.HasIndex("PerguntaDiaId");
 
                     b.ToTable("ModelosTarefa");
                 });
@@ -178,6 +183,12 @@ namespace MinhaVidaEmDia.Api.Migrations
 
                     b.Property<string>("Explicacao")
                         .HasColumnType("longtext");
+
+                    b.Property<int?>("Maximo")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Minimo")
+                        .HasColumnType("int");
 
                     b.Property<bool>("Obrigatoria")
                         .HasColumnType("tinyint(1)");
@@ -494,9 +505,15 @@ namespace MinhaVidaEmDia.Api.Migrations
                         .WithMany()
                         .HasForeignKey("PerguntaCondicaoId");
 
+                    b.HasOne("MinhaVidaEmDia.Api.Models.Pergunta", "PerguntaDia")
+                        .WithMany()
+                        .HasForeignKey("PerguntaDiaId");
+
                     b.Navigation("ModeloEtapa");
 
                     b.Navigation("PerguntaCondicao");
+
+                    b.Navigation("PerguntaDia");
                 });
 
             modelBuilder.Entity("MinhaVidaEmDia.Api.Models.OpcaoPergunta", b =>

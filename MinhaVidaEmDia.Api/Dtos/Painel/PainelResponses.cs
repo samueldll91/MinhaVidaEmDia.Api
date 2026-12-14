@@ -15,7 +15,9 @@ public record PlanoResumoResponse(
     int TotalTarefas,
     int TarefasConcluidas,
     int ProgressoPercentual,
-    int? DiasParaDataAlvo);
+    int? DiasParaDataAlvo,
+    bool Recorrente,
+    DateOnly? Competencia);
 
 public record DashboardResponse(
     string Nome,

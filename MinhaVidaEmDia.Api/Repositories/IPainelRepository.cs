@@ -11,7 +11,9 @@ public record PlanoComContagem(
     DateOnly DataAlvo,
     DateTime? ConcluidoEm,
     int TotalTarefas,
-    int TarefasConcluidas);
+    int TarefasConcluidas,
+    bool Recorrente,
+    DateOnly? Competencia);
 
 public interface IPainelRepository
 {

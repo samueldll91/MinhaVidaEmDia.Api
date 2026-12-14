@@ -13,4 +13,5 @@ public record SituacaoDetalheResponse(
 public record OpcaoResponse(string Valor, string Rotulo);
 
 public record PerguntaResponse(
-    string Chave, string Texto, string? Explicacao, string Tipo, bool Obrigatoria, List<OpcaoResponse> Opcoes);
+    string Chave, string Texto, string? Explicacao, string Tipo, bool Obrigatoria,
+    int? Minimo, int? Maximo, List<OpcaoResponse> Opcoes);

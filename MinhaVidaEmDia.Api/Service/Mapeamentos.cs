@@ -37,5 +37,7 @@ internal static class Mapeamentos
         p.TotalTarefas,
         p.TarefasConcluidas,
         Percentual(p.TotalTarefas, p.TarefasConcluidas),
-        hoje is null ? null : p.DataAlvo.DayNumber - hoje.Value.DayNumber);
+        hoje is null ? null : p.DataAlvo.DayNumber - hoje.Value.DayNumber,
+        p.Recorrente,
+        p.Competencia);
 }

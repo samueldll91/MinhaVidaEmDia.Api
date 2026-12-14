@@ -41,7 +41,7 @@ public class CatalogoService : ICatalogoService
 
         return perguntas
             .Select(p => new PerguntaResponse(
-                p.Chave, p.Texto, p.Explicacao, p.Tipo.ToString(), p.Obrigatoria,
+                p.Chave, p.Texto, p.Explicacao, p.Tipo.ToString(), p.Obrigatoria, p.Minimo, p.Maximo,
                 p.Opcoes.OrderBy(o => o.Ordem).Select(o => new OpcaoResponse(o.Valor, o.Rotulo)).ToList()))
             .ToList();
     }

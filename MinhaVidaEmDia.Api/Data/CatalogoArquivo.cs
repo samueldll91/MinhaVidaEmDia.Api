@@ -36,6 +36,8 @@ public class PerguntaJson
     public string? Explicacao { get; set; }
     public TipoPergunta Tipo { get; set; }
     public bool Obrigatoria { get; set; } = true;
+    public int? Minimo { get; set; }
+    public int? Maximo { get; set; }
     public List<OpcaoJson> Opcoes { get; set; } = new();
 }
 
@@ -58,6 +60,9 @@ public class TarefaJson
     public PrioridadeTarefa Prioridade { get; set; }
     public int OffsetDias { get; set; }
     public CondicaoJson? Condicao { get; set; }
+
+    // Chave da pergunta cuja resposta é o dia do mês em que a tarefa acontece
+    public string? DiaDoMes { get; set; }
 }
 
 public class CondicaoJson

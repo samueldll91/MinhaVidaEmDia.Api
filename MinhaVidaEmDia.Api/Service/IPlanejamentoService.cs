@@ -8,5 +8,6 @@ public interface IPlanejamentoService
     Task<PlanejamentoResponse> ObterAsync(int usuarioId, int id);
     Task<PlanejamentoResponse> AtualizarRespostasAsync(int usuarioId, int id, AtualizarRespostasRequest request);
     Task<PlanejamentoResponse> AtivarAsync(int usuarioId, int id);
+    Task<PlanejamentoResponse> CriarProximoMesAsync(int usuarioId, int id);
     Task ExcluirRascunhoAsync(int usuarioId, int id);
 }

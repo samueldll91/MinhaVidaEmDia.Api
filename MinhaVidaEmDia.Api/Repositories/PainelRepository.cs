@@ -33,7 +33,9 @@ public class PainelRepository : IPainelRepository
                 p.DataAlvo,
                 p.ConcluidoEm,
                 _db.Tarefas.Count(t => t.Etapa.PlanejamentoId == p.Id),
-                _db.Tarefas.Count(t => t.Etapa.PlanejamentoId == p.Id && t.Status == StatusTarefa.Concluida)))
+                _db.Tarefas.Count(t => t.Etapa.PlanejamentoId == p.Id && t.Status == StatusTarefa.Concluida),
+                p.Situacao.Recorrente,
+                p.Competencia))
             .ToListAsync();
     }
 }

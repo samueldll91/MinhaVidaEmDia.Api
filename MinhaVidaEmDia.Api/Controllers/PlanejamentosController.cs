@@ -41,6 +41,15 @@ public class PlanejamentosController : ControllerBase
     public async Task<IActionResult> Ativar(int id) =>
         Ok(await _planejamentos.AtivarAsync(UsuarioId, id));
 
+    // Situações que se repetem por mês (ex.: Contas do mês): abre o rascunho do mês seguinte
+    [HttpPost("{id:int}/proximo-mes")]
+    [ProducesResponseType(typeof(PlanejamentoResponse), StatusCodes.Status201Created)]
+    public async Task<IActionResult> ProximoMes(int id)
+    {
+        var resposta = await _planejamentos.CriarProximoMesAsync(UsuarioId, id);
+        return CreatedAtAction(nameof(Obter), new { id = resposta.Id }, resposta);
+    }
+
     [HttpDelete("{id:int}")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Excluir(int id)

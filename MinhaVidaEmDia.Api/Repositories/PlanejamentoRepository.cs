@@ -41,6 +41,13 @@ public class PlanejamentoRepository : IPlanejamentoRepository
                      && p.Status == StatusPlanejamento.Rascunho)
             .ExecuteDeleteAsync();
 
+    // Já existe um plano deste mês (ativo ou concluído)? Rascunhos não contam: são descartados ao criar outro.
+    public Task<bool> ExistePlanoNaoRascunhoAsync(int usuarioId, int situacaoId, DateOnly competencia) =>
+        _db.Planejamentos.AnyAsync(p => p.UsuarioId == usuarioId
+                                     && p.SituacaoId == situacaoId
+                                     && p.Competencia == competencia
+                                     && p.Status != StatusPlanejamento.Rascunho);
+
     public async Task AdicionarAsync(Planejamento planejamento)
     {
         _db.Planejamentos.Add(planejamento);

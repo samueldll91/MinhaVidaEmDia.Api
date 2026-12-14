@@ -14,4 +14,8 @@ public class ModeloTarefa
     public int? PerguntaCondicaoId { get; set; }
     public Pergunta? PerguntaCondicao { get; set; }
     public string? ValorCondicao { get; set; }
+
+    // Quando preenchida, a data da tarefa é calculada pelo DIA DO MÊS que a pessoa respondeu nessa pergunta
+    public int? PerguntaDiaId { get; set; }
+    public Pergunta? PerguntaDia { get; set; }
 }

@@ -9,6 +9,7 @@ public interface IPlanejamentoRepository
 
     Task<Planejamento?> ObterDoUsuarioAsync(int usuarioId, int id);
     Task RemoverRascunhosAsync(int usuarioId, int situacaoId);
+    Task<bool> ExistePlanoNaoRascunhoAsync(int usuarioId, int situacaoId, DateOnly competencia);
     Task AdicionarAsync(Planejamento planejamento);
     Task SubstituirConteudoAsync(Planejamento planejamento, DateOnly dataAlvo, int versaoModelo,
         List<Etapa> etapas, List<RespostaUsuario> respostas);

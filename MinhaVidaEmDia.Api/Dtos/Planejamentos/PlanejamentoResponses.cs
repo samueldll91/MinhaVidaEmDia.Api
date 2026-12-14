@@ -16,6 +16,8 @@ public record PlanejamentoResponse(
     string Status,
     DateOnly DataInicio,
     DateOnly DataAlvo,
+    bool Recorrente,
+    DateOnly? Competencia,
     int TotalTarefas,
     int TarefasConcluidas,
     int ProgressoPercentual,

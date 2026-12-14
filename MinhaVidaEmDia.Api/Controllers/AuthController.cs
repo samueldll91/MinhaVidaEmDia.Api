@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using MinhaVidaEmDia.Api.Dtos.Auth;
 using MinhaVidaEmDia.Api.Middleware;
 using MinhaVidaEmDia.Api.Services;
@@ -18,6 +19,7 @@ public class AuthController : ControllerBase
 
     public AuthController(IAuthService auth) => _auth = auth;
 
+    [EnableRateLimiting("auth")]
     [HttpPost("cadastro")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status201Created)]
     public async Task<IActionResult> Cadastro(CadastroRequest request)
@@ -27,6 +29,7 @@ public class AuthController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, resultado.Resposta);
     }
 
+    [EnableRateLimiting("auth")]
     [HttpPost("login")]
     [ProducesResponseType(typeof(AuthResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> Login(LoginRequest request)

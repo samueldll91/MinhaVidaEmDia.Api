@@ -1,3 +1,4 @@
+using System.Globalization;
 using MinhaVidaEmDia.Api.Models;
 
 namespace MinhaVidaEmDia.Api.Services;
@@ -31,8 +32,8 @@ public static class PlanoGenerator
                 if (!Aplica(modelo, respostasPorPerguntaId))
                     continue;
 
-                // Data de vencimento = data-âncora + deslocamento (negativo = antes da data)
-                var vencimento = dataAncora.AddDays(modelo.OffsetDias);
+                if (!TentarCalcularVencimento(modelo, dataAncora, respostasPorPerguntaId, out var vencimento))
+                    continue;
 
                 // Se o prazo já passou, a tarefa é antecipada para hoje
                 if (vencimento < hoje)
@@ -67,5 +68,36 @@ public static class PlanoGenerator
 
         return respostas.TryGetValue(modelo.PerguntaCondicaoId.Value, out var valor)
             && string.Equals(valor, modelo.ValorCondicao, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Duas formas de calcular a data:
+    // 1) padrão: data-âncora + deslocamento (ex.: 30 dias antes da mudança)
+    // 2) por dia do mês: o dia respondido pela pessoa, dentro do mês da âncora, + deslocamento
+    //    (ex.: vencimento no dia 15, conferir 3 dias antes). Sem resposta, a tarefa não se aplica.
+    private static bool TentarCalcularVencimento(
+        ModeloTarefa modelo,
+        DateOnly dataAncora,
+        IReadOnlyDictionary<int, string> respostas,
+        out DateOnly vencimento)
+    {
+        if (modelo.PerguntaDiaId is null)
+        {
+            vencimento = dataAncora.AddDays(modelo.OffsetDias);
+            return true;
+        }
+
+        if (!respostas.TryGetValue(modelo.PerguntaDiaId.Value, out var texto)
+            || !int.TryParse(texto, NumberStyles.Integer, CultureInfo.InvariantCulture, out var dia))
+        {
+            vencimento = default;
+            return false;
+        }
+
+        // Dia 31 em fevereiro vira o último dia do mês
+        var diasNoMes = DateTime.DaysInMonth(dataAncora.Year, dataAncora.Month);
+        var diaDoMes = Math.Clamp(dia, 1, diasNoMes);
+
+        vencimento = new DateOnly(dataAncora.Year, dataAncora.Month, diaDoMes).AddDays(modelo.OffsetDias);
+        return true;
     }
 }

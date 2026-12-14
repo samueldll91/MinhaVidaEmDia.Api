@@ -101,6 +101,8 @@ public class CatalogoSeeder
             pergunta.Explicacao = p.Explicacao;
             pergunta.Tipo = p.Tipo;
             pergunta.Obrigatoria = p.Obrigatoria;
+            pergunta.Minimo = p.Minimo;
+            pergunta.Maximo = p.Maximo;
             pergunta.Ordem = i + 1;
 
             // As opções podem ser recriadas: a resposta do usuário guarda só o valor, não a opção
@@ -144,6 +146,15 @@ public class CatalogoSeeder
 
                     tarefa.PerguntaCondicao = perguntaCondicao;
                     tarefa.ValorCondicao = t.Condicao.Valor;
+                }
+
+                if (t.DiaDoMes is not null)
+                {
+                    if (!perguntasPorChave.TryGetValue(t.DiaDoMes, out var perguntaDia))
+                        throw new InvalidOperationException(
+                            $"{nomeArquivo}: a tarefa '{t.Titulo}' usa o dia da pergunta '{t.DiaDoMes}', que não existe.");
+
+                    tarefa.PerguntaDia = perguntaDia;
                 }
 
                 etapa.ModelosTarefa.Add(tarefa);
