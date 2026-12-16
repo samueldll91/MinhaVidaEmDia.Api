@@ -1,0 +1,353 @@
+{
+  "categoria": {
+    "nome": "Viagens",
+    "icone": "plane",
+    "ordem": 5
+  },
+  "situacao": {
+    "slug": "viagem",
+    "nome": "Planejar uma viagem",
+    "descricao": "Reservas, documentos e malas na ordem certa, com prazos calculados a partir da data da sua viagem.",
+    "icone": "plane",
+    "tempoEstimadoDias": 60,
+    "recorrente": false,
+    "versao": 1
+  },
+  "perguntas": [
+    {
+      "chave": "data_viagem",
+      "texto": "Quando você viaja?",
+      "explicacao": "Usamos a data de ida para calcular o prazo de cada tarefa.",
+      "tipo": "Data",
+      "obrigatoria": true,
+      "opcoes": []
+    },
+    {
+      "chave": "destino",
+      "texto": "Para onde você vai?",
+      "explicacao": "Viagens ao exterior têm tarefas extras, como documentos e seguro.",
+      "tipo": "EscolhaUnica",
+      "obrigatoria": true,
+      "opcoes": [
+        {
+          "valor": "nacional",
+          "rotulo": "Dentro do Brasil"
+        },
+        {
+          "valor": "internacional",
+          "rotulo": "Para o exterior"
+        }
+      ]
+    },
+    {
+      "chave": "transporte",
+      "texto": "Como você vai?",
+      "explicacao": "Cada meio de transporte tem as suas preparações.",
+      "tipo": "EscolhaUnica",
+      "obrigatoria": true,
+      "opcoes": [
+        {
+          "valor": "aviao",
+          "rotulo": "De avião"
+        },
+        {
+          "valor": "carro",
+          "rotulo": "De carro"
+        },
+        {
+          "valor": "onibus",
+          "rotulo": "De ônibus ou outro transporte"
+        }
+      ]
+    },
+    {
+      "chave": "hospedagem_reservada",
+      "texto": "Você já reservou a hospedagem?",
+      "explicacao": "Se ainda não, incluímos a pesquisa e a reserva no seu plano.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        {
+          "valor": "sim",
+          "rotulo": "Sim, já reservei"
+        },
+        {
+          "valor": "nao",
+          "rotulo": "Ainda não"
+        }
+      ]
+    },
+    {
+      "chave": "com_criancas",
+      "texto": "Vai levar crianças?",
+      "explicacao": "Se for, incluímos a conferência dos documentos delas.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        {
+          "valor": "sim",
+          "rotulo": "Sim"
+        },
+        {
+          "valor": "nao",
+          "rotulo": "Não"
+        }
+      ]
+    },
+    {
+      "chave": "animais_em_casa",
+      "texto": "Vai deixar animais de estimação em casa?",
+      "explicacao": "Se for, lembramos de combinar quem cuida deles.",
+      "tipo": "SimNao",
+      "obrigatoria": true,
+      "opcoes": [
+        {
+          "valor": "sim",
+          "rotulo": "Sim"
+        },
+        {
+          "valor": "nao",
+          "rotulo": "Não"
+        }
+      ]
+    },
+    {
+      "chave": "duracao",
+      "texto": "Quanto tempo vai durar a viagem?",
+      "explicacao": "Viagens mais longas pedem cuidados com a casa e com as contas.",
+      "tipo": "EscolhaUnica",
+      "obrigatoria": true,
+      "opcoes": [
+        {
+          "valor": "curta",
+          "rotulo": "Até 3 dias"
+        },
+        {
+          "valor": "media",
+          "rotulo": "De 4 a 10 dias"
+        },
+        {
+          "valor": "longa",
+          "rotulo": "Mais de 10 dias"
+        }
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Decidir e reservar",
+      "tarefas": [
+        {
+          "titulo": "Definir o orçamento da viagem",
+          "descricao": "Some transporte, hospedagem, alimentação, passeios e uma reserva para imprevistos.",
+          "prioridade": "Alta",
+          "offsetDias": -60
+        },
+        {
+          "titulo": "Conferir a validade do passaporte",
+          "descricao": "Confira a validade exigida pelo país de destino.",
+          "prioridade": "Alta",
+          "offsetDias": -60,
+          "condicao": {
+            "pergunta": "destino",
+            "valor": "internacional"
+          }
+        },
+        {
+          "titulo": "Pesquisar as exigências de entrada no país, como visto e vacinas",
+          "prioridade": "Alta",
+          "offsetDias": -50,
+          "condicao": {
+            "pergunta": "destino",
+            "valor": "internacional"
+          }
+        },
+        {
+          "titulo": "Comprar as passagens",
+          "prioridade": "Alta",
+          "offsetDias": -50,
+          "condicao": {
+            "pergunta": "transporte",
+            "valor": "aviao"
+          }
+        },
+        {
+          "titulo": "Pesquisar e reservar a hospedagem",
+          "prioridade": "Alta",
+          "offsetDias": -45,
+          "condicao": {
+            "pergunta": "hospedagem_reservada",
+            "valor": "nao"
+          }
+        }
+      ]
+    },
+    {
+      "titulo": "Preparar",
+      "tarefas": [
+        {
+          "titulo": "Contratar o seguro viagem",
+          "prioridade": "Media",
+          "offsetDias": -30,
+          "condicao": {
+            "pergunta": "destino",
+            "valor": "internacional"
+          }
+        },
+        {
+          "titulo": "Combinar quem vai cuidar dos animais",
+          "prioridade": "Media",
+          "offsetDias": -30,
+          "condicao": {
+            "pergunta": "animais_em_casa",
+            "valor": "sim"
+          }
+        },
+        {
+          "titulo": "Planejar o trajeto, as paradas e os pedágios",
+          "prioridade": "Media",
+          "offsetDias": -21,
+          "condicao": {
+            "pergunta": "transporte",
+            "valor": "carro"
+          }
+        },
+        {
+          "titulo": "Revisar o carro: pneus, óleo e freios",
+          "prioridade": "Alta",
+          "offsetDias": -21,
+          "condicao": {
+            "pergunta": "transporte",
+            "valor": "carro"
+          }
+        },
+        {
+          "titulo": "Conferir os documentos das crianças e a autorização de viagem, se for necessária",
+          "prioridade": "Alta",
+          "offsetDias": -21,
+          "condicao": {
+            "pergunta": "com_criancas",
+            "valor": "sim"
+          }
+        },
+        {
+          "titulo": "Planejar o roteiro e os passeios",
+          "prioridade": "Baixa",
+          "offsetDias": -21
+        },
+        {
+          "titulo": "Providenciar o câmbio ou um cartão para usar no exterior",
+          "prioridade": "Media",
+          "offsetDias": -14,
+          "condicao": {
+            "pergunta": "destino",
+            "valor": "internacional"
+          }
+        },
+        {
+          "titulo": "Avisar o banco sobre a viagem",
+          "prioridade": "Media",
+          "offsetDias": -14,
+          "condicao": {
+            "pergunta": "destino",
+            "valor": "internacional"
+          }
+        },
+        {
+          "titulo": "Conferir as regras de bagagem da companhia aérea",
+          "prioridade": "Media",
+          "offsetDias": -10,
+          "condicao": {
+            "pergunta": "transporte",
+            "valor": "aviao"
+          }
+        },
+        {
+          "titulo": "Verificar as contas que vencem durante a viagem",
+          "prioridade": "Media",
+          "offsetDias": -10,
+          "condicao": {
+            "pergunta": "duracao",
+            "valor": "longa"
+          }
+        }
+      ]
+    },
+    {
+      "titulo": "Semana da viagem",
+      "tarefas": [
+        {
+          "titulo": "Fazer a lista de bagagem",
+          "prioridade": "Media",
+          "offsetDias": -7
+        },
+        {
+          "titulo": "Arrumar a mala",
+          "prioridade": "Media",
+          "offsetDias": -2
+        },
+        {
+          "titulo": "Separar o adaptador de tomada e os carregadores",
+          "prioridade": "Baixa",
+          "offsetDias": -2,
+          "condicao": {
+            "pergunta": "destino",
+            "valor": "internacional"
+          }
+        },
+        {
+          "titulo": "Baixar mapas, reservas e documentos no celular, para usar sem internet",
+          "prioridade": "Media",
+          "offsetDias": -2
+        },
+        {
+          "titulo": "Fazer o check-in online",
+          "prioridade": "Alta",
+          "offsetDias": -1,
+          "condicao": {
+            "pergunta": "transporte",
+            "valor": "aviao"
+          }
+        },
+        {
+          "titulo": "Conferir documentos, reservas e horários",
+          "prioridade": "Alta",
+          "offsetDias": -1
+        },
+        {
+          "titulo": "Fechar o gás, esvaziar a geladeira e levar o lixo para fora",
+          "prioridade": "Media",
+          "offsetDias": -1,
+          "condicao": {
+            "pergunta": "duracao",
+            "valor": "longa"
+          }
+        },
+        {
+          "titulo": "Chegar ao aeroporto com antecedência",
+          "prioridade": "Alta",
+          "offsetDias": 0,
+          "condicao": {
+            "pergunta": "transporte",
+            "valor": "aviao"
+          }
+        }
+      ]
+    },
+    {
+      "titulo": "Na volta",
+      "tarefas": [
+        {
+          "titulo": "Desfazer a mala e lavar as roupas",
+          "prioridade": "Baixa",
+          "offsetDias": 1
+        },
+        {
+          "titulo": "Conferir a fatura do cartão com os gastos da viagem",
+          "prioridade": "Baixa",
+          "offsetDias": 10
+        }
+      ]
+    }
+  ]
+}
