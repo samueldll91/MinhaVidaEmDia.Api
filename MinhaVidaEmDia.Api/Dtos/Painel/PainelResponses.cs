@@ -23,6 +23,7 @@ public record DashboardResponse(
     string Nome,
     DateOnly Hoje,
     List<PlanoResumoResponse> EmAndamento,
+    List<PlanoResumoResponse> EmPreparacao,
     int TotalAtrasadas,
     List<TarefaListaResponse> Atrasadas,
     int TotalParaHoje,

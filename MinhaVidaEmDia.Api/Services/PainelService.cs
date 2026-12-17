@@ -35,6 +35,9 @@ public class PainelService : IPainelService
 
         var emAndamento = await _painel.ListarPlanosAsync(usuarioId, StatusPlanejamento.Ativo, 20);
 
+        // Prévias que a pessoa começou e ainda não ativou: a tela avisa para ela continuar
+        var emPreparacao = await _painel.ListarPlanosAsync(usuarioId, StatusPlanejamento.Rascunho, 5);
+
         var totalAtrasadas = await _tarefas.ContarPorFiltroAsync(usuarioId, hoje, FiltroTarefa.Atrasadas);
         var atrasadas = await _tarefas.ListarAsync(usuarioId, hoje, FiltroTarefa.Atrasadas, null, 5);
 
@@ -60,6 +63,7 @@ public class PainelService : IPainelService
             primeiroNome,
             hoje,
             emAndamento.Select(p => Mapeamentos.ParaResumo(p, hoje)).ToList(),
+            emPreparacao.Select(p => Mapeamentos.ParaResumo(p, hoje)).ToList(),
             totalAtrasadas,
             atrasadas.Select(Mapeamentos.ParaLista).ToList(),
             totalHoje,
