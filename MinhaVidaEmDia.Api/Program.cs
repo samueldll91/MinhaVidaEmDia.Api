@@ -15,20 +15,19 @@ using MinhaVidaEmDia.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ---------- Banco de dados ----------
+// ---------- Banco de dados (Supabase / PostgreSQL) ----------
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-
-    ?? throw new InvalidOperationException("A conexão 'DefaultConnection' não foi encontrada no secrets.json.");
+    ?? throw new InvalidOperationException("A conexão 'DefaultConnection' não foi encontrada.");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseNpgsql(connectionString));
 
 // ---------- JWT ----------
 var jwtSection = builder.Configuration.GetSection("Jwt");
 builder.Services.Configure<JwtSettings>(jwtSection);
 
 var jwt = jwtSection.Get<JwtSettings>()
-    ?? throw new InvalidOperationException("A seção 'Jwt' não foi encontrada no secrets.json.");
+    ?? throw new InvalidOperationException("A seção 'Jwt' não foi encontrada.");
 
 if (string.IsNullOrWhiteSpace(jwt.Chave) || jwt.Chave.Length < 32)
     throw new InvalidOperationException("A chave 'Jwt:Chave' precisa ter pelo menos 32 caracteres.");
@@ -53,8 +52,7 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
-// ---------- NOVO: limite de tentativas (proteção contra adivinhação de senha) ----------
-// Cadastro e login aceitam até 10 tentativas por minuto para cada endereço de internet.
+// ---------- Limite de tentativas ----------
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -144,13 +142,12 @@ using (var scope = app.Services.CreateScope())
 
 app.UseMiddleware<ExceptionMiddleware>();
 
-// NOVO: fora do ambiente de desenvolvimento, o navegador passa a exigir HTTPS neste site
 if (!app.Environment.IsDevelopment())
 {
     app.UseHsts();
 }
 
-// NOVO: cabeçalhos de segurança em todas as respostas
+// Cabeçalhos de segurança
 app.Use(async (contexto, proximo) =>
 {
     var cabecalhos = contexto.Response.Headers;
@@ -164,10 +161,17 @@ app.Use(async (contexto, proximo) =>
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+// Comentado porque o Render já gerencia HTTPS
+// app.UseHttpsRedirection();
+
 app.UseCors("Angular");
-app.UseRateLimiter();                 // NOVO
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// ---------- Porta dinâmica do Render ----------
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+app.Urls.Add($"http://0.0.0.0:{port}");
+
 app.Run();
