@@ -74,7 +74,7 @@
     },
     {
       "chave": "dia_internet",
-      "texto": "Qual o dia de vencimento da internet e da TV?",
+      "texto": "Qual o dia de vencimento da internet ?",
       "explicacao": "Informe só o dia, de 1 a 31. Deixe em branco se você não paga essa conta.",
       "tipo": "Numero",
       "obrigatoria": false,
